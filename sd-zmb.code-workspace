@@ -51,6 +51,7 @@
             "LEDR",
             "MPAGEREG",
             "MPAGINGEN",
+            "NOPG",
             "onnmi",
             "onrst",
             "RAMBASE",

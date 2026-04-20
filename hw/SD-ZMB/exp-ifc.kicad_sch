@@ -6,10 +6,10 @@
 	(paper "User" 419.1 323.85)
 	(title_block
 		(title "CTC, SIO, KBD, SD, Disp, BP80 Bus")
-		(date "2026-02-07")
-		(rev "PR8.2.A")
+		(date "2026-04-18")
+		(rev "PR8.2.C")
 		(company "SilkyDESIGN")
-		(comment 1 "Copyright 2025 AESilky & SMcCown")
+		(comment 1 "Copyright 2025-26 AESilky & SMcCown")
 	)
 	(lib_symbols
 		(symbol "74xx:74LS08"
@@ -30972,31 +30972,36 @@
 				(hide yes)
 			)
 		)
-		(property "CPU" ""
-			(at 195.58 64.77 0)
+		(property "addr-1" "AD:80"
+			(at 195.58 60.452 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "OPT-A" ""
-			(at 195.58 64.77 0)
+		(property "addr-2" "AC:81"
+			(at 195.58 62.484 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "OPT-B" ""
+		(property "addr-3" "BD:82"
+			(at 195.58 66.802 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "addr-4" "BC:83"
 			(at 195.58 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "35"
@@ -31704,7 +31709,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "7.5k"
+		(property "Value" "4.22k"
 			(at 325.12 149.8599 0)
 			(effects
 				(font
@@ -32128,31 +32133,36 @@
 				(hide yes)
 			)
 		)
-		(property "CPU" ""
-			(at 113.03 64.77 0)
+		(property "addr-1" "TC0:88"
+			(at 113.03 75.946 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "OPT-A" ""
-			(at 113.03 64.77 0)
+		(property "addr-2" "TC1:89"
+			(at 113.03 77.724 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "OPT-B" ""
-			(at 113.03 64.77 0)
+		(property "addr-3" "TC2:8A"
+			(at 113.03 79.502 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
+			)
+		)
+		(property "addr-4" "TC3:8B"
+			(at 113.03 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"
@@ -33042,31 +33052,20 @@
 				)
 			)
 		)
-		(property "CPU" ""
-			(at 298.45 142.24 0)
+		(property "addr-1" "D:98"
+			(at 298.45 146.558 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "OPT-A" ""
-			(at 298.45 142.24 0)
+		(property "addr-2" "C:99"
+			(at 298.45 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
-			)
-		)
-		(property "OPT-B" ""
-			(at 298.45 142.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
 			)
 		)
 		(pin "18"
@@ -36948,7 +36947,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SN74LVC8T245NS"
+		(property "Value" "SN74LVC4245NS"
 			(at 272.796 241.808 0)
 			(effects
 				(font
@@ -36975,34 +36974,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "8-Bit Dual-Supply Bus Transceiver With Configurable Voltage Translation and 3-State Outputs"
-			(at 271.78 214.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "CPU" ""
-			(at 271.78 214.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "OPT-A" ""
-			(at 271.78 214.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "OPT-B" ""
+		(property "Description" "8-Bit Dual-Supply Bus Transceiver With 3-State Outputs"
 			(at 271.78 214.63 0)
 			(effects
 				(font
@@ -37922,7 +37894,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "33.2k"
+		(property "Value" "36.5k (37.7k)"
 			(at 325.12 165.0999 0)
 			(effects
 				(font
@@ -38733,7 +38705,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "PMEG2010AEB"
+		(property "Value" "‎BAT20J"
 			(at 339.344 197.104 0)
 			(effects
 				(font
@@ -39545,6 +39517,22 @@
 		)
 		(property "Function" "USB KBD"
 			(at 312.42 196.342 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "addr-1" "C:90"
+			(at 312.42 206.502 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "addr-2" "D:91"
+			(at 312.42 208.534 0)
 			(effects
 				(font
 					(size 1.27 1.27)
