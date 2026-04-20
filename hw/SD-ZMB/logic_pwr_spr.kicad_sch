@@ -6,10 +6,10 @@
 	(paper "User" 419.1 323.85)
 	(title_block
 		(title "Logic Power & Spares")
-		(date "2026-02-07")
-		(rev "PR8.2.A")
+		(date "2026-04-18")
+		(rev "PR8.2.C")
 		(company "SilkyDESIGN")
-		(comment 1 "Copyright 2025 AESilky & SMcCown")
+		(comment 1 "Copyright 2025-26 AESilky & SMcCown")
 		(comment 3 "MicroSystem Z80 w/Front Panel & RC2014 Bus")
 	)
 	(lib_symbols
@@ -13262,7 +13262,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "07aaa6b8-459e-4703-a595-13fbce5133a4")
-		(property "Reference" "SPR.1"
+		(property "Reference" "SPR.2"
 			(at 232.918 106.68 0)
 			(effects
 				(font
@@ -13352,7 +13352,7 @@
 		(instances
 			(project ""
 				(path "/62236e9f-ef27-467c-852b-587c32c473f1/4d930499-c077-45d5-a71c-439550a6ae18"
-					(reference "SPR.1")
+					(reference "SPR.2")
 					(unit 5)
 				)
 			)
@@ -18885,7 +18885,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "9b0e18ae-1e5f-48cc-8ea3-7de65bf10cbf")
-		(property "Reference" "SPR.1"
+		(property "Reference" "SPR.2"
 			(at 261.62 104.394 0)
 			(effects
 				(font
@@ -18973,7 +18973,7 @@
 		(instances
 			(project ""
 				(path "/62236e9f-ef27-467c-852b-587c32c473f1/4d930499-c077-45d5-a71c-439550a6ae18"
-					(reference "SPR.1")
+					(reference "SPR.2")
 					(unit 2)
 				)
 			)
@@ -21686,109 +21686,6 @@
 		)
 	)
 	(symbol
-		(lib_id "74xx:74LS32")
-		(at 261.62 127 0)
-		(unit 4)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "d09e44ba-32b2-4e4b-8810-083fe6ed7b0b")
-		(property "Reference" "SPR.1"
-			(at 261.874 127.254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74AHCT32"
-			(at 261.62 132.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 261.62 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/gpn/sn74LS32"
-			(at 261.62 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Quad 2-input OR"
-			(at 261.62 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "6"
-			(uuid "6d750193-2ff4-4c79-896f-3661a310b73e")
-		)
-		(pin "11"
-			(uuid "fe0360a3-decc-4ef5-adf1-0763a4ee4a2f")
-		)
-		(pin "2"
-			(uuid "ac1e7019-2925-4314-9310-ac4718944548")
-		)
-		(pin "5"
-			(uuid "922d388c-94a3-4b6b-81ed-f6591113c5cc")
-		)
-		(pin "13"
-			(uuid "07be3126-1734-4b02-a6f5-b114f17a4874")
-		)
-		(pin "1"
-			(uuid "23ac45a9-fa35-46ab-8de9-8e12130ec022")
-		)
-		(pin "12"
-			(uuid "90545222-9342-474b-a63e-4801848deaf0")
-		)
-		(pin "4"
-			(uuid "07350a75-0cbf-4c74-a140-9487582151d1")
-		)
-		(pin "3"
-			(uuid "b48b1263-7f98-423e-bf03-0556baa7ad73")
-		)
-		(pin "9"
-			(uuid "9d8c4351-a584-45e1-be68-c2a229ecf57e")
-		)
-		(pin "10"
-			(uuid "615ee8bc-36a3-46d7-b96e-4a6d0dab7354")
-		)
-		(pin "8"
-			(uuid "e3744b46-f4e6-4adc-ba4f-5a240b2dab2b")
-		)
-		(pin "14"
-			(uuid "666bc0a3-a253-4745-84e0-4607ffe2496c")
-		)
-		(pin "7"
-			(uuid "4cba551e-134a-4548-916a-d839f10bda6f")
-		)
-		(instances
-			(project ""
-				(path "/62236e9f-ef27-467c-852b-587c32c473f1/4d930499-c077-45d5-a71c-439550a6ae18"
-					(reference "SPR.1")
-					(unit 4)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 138.43 52.07 0)
 		(unit 1)
@@ -22858,7 +22755,7 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "f680e9d3-d2a7-4f4f-b8ac-03efc14416a5")
-		(property "Reference" "SPR.1"
+		(property "Reference" "SPR.2"
 			(at 261.62 115.57 0)
 			(effects
 				(font
@@ -22946,7 +22843,7 @@
 		(instances
 			(project ""
 				(path "/62236e9f-ef27-467c-852b-587c32c473f1/4d930499-c077-45d5-a71c-439550a6ae18"
-					(reference "SPR.1")
+					(reference "SPR.2")
 					(unit 3)
 				)
 			)

@@ -1,0 +1,193 @@
+= RP2040-Module: Technical Design
+include::./adoc/settings.adoc[]
+:organization: SilkyDESIGN
+// Multi-Part Book: [Quick Start][User Guide]
+:doctype: book
+:description: Memory and Port Settings and Use for ZMB.
+:imagesdir: ./images
+
+toc::[]
+
+[introduction]
+= Introduction
+This document describes the Memory, Memory Paging, Port, and Port use of the ZMB board.
+
+[preface%nonfacing]
+= Preface
+Needed?
+
+[%nonfacing]
+== Memory
+The on-board memory consists of a 512Kx8 bit Flash and a 512Kx8 SRAM. Unless it is important to
+identify that it is a Flash device, the Flash will be referred to as a ROM. Similarly, the SRAM
+will be referred to simply as RAM.
+
+The ROM and RAM physical addresses are:
+ROM: 00000h-7FFFFh
+RAM: 80000h-FFFFFh
+
+When paging isn't enabled (discussed in the next section) one of three fixed memory
+configurations. When paging is enabled (discussed in a later section) any 8K region of either
+the ROM or the RAM can be mapped into any 8K block in the Z80 64K memory space.
+
+The Regions are:
+[cols="6,11,11,12"]
+|===
+|DEVICE|DEV-REGION|PHYS-REGION|PHYS-ADDR (HEX)
+|ROM|00..63|00..63|00000..7FFFF
+|RAM|00..63|64..127|80000..FFFFF
+|===
+
+=== Physical Address, Region, and Device Region
+Locations and access to the ROM and RAM is referred to by *Regions* with a mapping
+to the Z80 address space in *Blocks*. Both *Regions* and *Blocks* on the ZMB are
+8K (8192) bytes. The section on *Paging* discusses how the mapping is configured.
+The term *Page*/*Pages* is not used for the description of the memory
+mapping/management, as it is common for a *page* to be 256 bytes in microprocessor
+and microcomputer documentation.
+
+The following table lists the Physical Address, Physical Region, and Device Region
+for the 1MEG local address space on the ZMB. The first device is ROM and the second
+is RAM.
+
+[cols="6,6,6,1,6,6,6,1,6,6,6,1,6,6,6"]
+|===
+|ADDRESS (HEX)|PHYS-REGION|DEV-REGION||ADDRESS (HEX)|PHYS-REGION|DEV-REGION||ADDRESS (HEX)|PHYS-REGION|DEV-REGION||ADDRESS (HEX)|PHYS-REGION|DEV-REGION
+|00000|0|0||40000|32|32||80000|64|0||C0000|96|32
+|02000|1|1||42000|33|33||82000|65|1||C2000|97|33
+|04000|2|2||44000|34|34||84000|66|2||C4000|98|34
+|06000|3|3||46000|35|35||86000|67|3||C6000|99|35
+|08000|4|4||48000|36|36||88000|68|4||C8000|100|36
+|0A000|5|5||4A000|37|37||8A000|69|5||CA000|101|37
+|0C000|6|6||4C000|38|38||8C000|70|6||CC000|102|38
+|0E000|7|7||4E000|39|39||8E000|71|7||CE000|103|39
+|10000|8|8||50000|40|40||90000|72|8||D0000|104|40
+|12000|9|9||52000|41|41||92000|73|9||D2000|105|41
+|14000|10|10||54000|42|42||94000|74|10||D4000|106|42
+|16000|11|11||56000|43|43||96000|75|11||D6000|107|43
+|18000|12|12||58000|44|44||98000|76|12||D8000|108|44
+|1A000|13|13||5A000|45|45||9A000|77|13||DA000|109|45
+|1C000|14|14||5C000|46|46||9C000|78|14||DC000|110|46
+|1E000|15|15||5E000|47|47||9E000|79|15||DE000|111|47
+|20000|16|16||60000|48|48||A0000|80|16||E0000|112|48
+|22000|17|17||62000|49|49||A2000|81|17||E2000|113|49
+|24000|18|18||64000|50|50||A4000|82|18||E4000|114|50
+|26000|19|19||66000|51|51||A6000|83|19||E6000|115|51
+|28000|20|20||68000|52|52||A8000|84|20||E8000|116|52
+|2A000|21|21||6A000|53|53||AA000|85|21||EA000|117|53
+|2C000|22|22||6C000|54|54||AC000|86|22||EC000|118|54
+|2E000|23|23||6E000|55|55||AE000|87|23||EE000|119|55
+|30000|24|24||70000|56|56||B0000|88|24||F0000|120|56
+|32000|25|25||72000|57|57||B2000|89|25||F2000|121|57
+|34000|26|26||74000|58|58||B4000|90|26||F4000|122|58
+|36000|27|27||76000|59|59||B6000|91|27||F6000|123|59
+|38000|28|28||78000|60|60||B8000|92|28||F8000|124|60
+|3A000|29|29||7A000|61|61||BA000|93|29||FA000|125|61
+|3C000|30|30||7C000|62|62||BC000|94|30||FC000|126|62
+|3E000|31|31||7E000|63|63||BE000|95|31||FE000|127|63
+|===
+
+
+=== Memory at Boot/Reset
+When the ZMB is powered on or board reset, the paging (discussed in a later section)
+is disabled. Memory paging can also be disabled programmatically (discussed in the
+ memory paging section).
+When paging is disabled the ROM and RAM are in 1 of 3 fixed configurations based on
+ *OP5* _NOPG RAM/ROM_:
+
+1. All RAM
+2. ROM | RAM (50/50)
+3. All ROM
+
+==== All RAM
+In this configuration all 64K of the Z80 memory space accesses RAM. The regions used
+are PHYS-64..71 (RAM-00..07).
+
+==== ROM | RAM (50/50)
+In this configuration the first 32K of the Z80 memory space accesses ROM and the second 32K
+accesses RAM. The regions used are:
+
+1. PHYS-00..03, ROM-00..03 (00000..07FFF)
+2. PHYS-68..71, RAM-04..07 (88000..8FFFF)
+
+==== All ROM
+In this configuration all 64K of the Z80 memory space accesses ROM. The regions used
+are PHYS-00..07 (ROM-00..07).
+
+=== Paging
+The ZMB contains a paging mechanism which allows any physical memory 8K region within
+a 2M memory space to be mapped into any Z80 memory 8K block within its 64K memory space.
+This is done using 8 paging registers of 8-bits each. The paging registers are readable
+in addition to being written.
+
+In addition to the 8 paging registers, there are 8 scratch registers. The idea for the
+scratch registers is for use while performing temporary mapping operations (RAM disk,
+Flash programming, etc.), but they can be used for any purpose.
+
+Memory paging is disabled on power-on and board reset. See the section 'Memory at
+Boot/Reset' for information about how the memory is partitioned when paging is disabled.
+
+Memory paging can be programmatically enabled and disabled. Before enabling paging the
+paging registers must be loaded with appropriate values. The Paging and Scratch registers
+can be written and read whether paging is enabled or disabled.
+
+Port 00B8 Data D-0 controls paging:
+
+* 0: Paging Disabled
+* 1: Paging Enabled
+
+The paging registers are accessed using 16-bit I/O operations (Z80 instruction: IN n,( C)
+and OUT ( C),n w/16-bit address in BC). The upper 3-bits of the address select the register
+(Z80 Block) and the data is the 8-bit Physical Region number. Address bits 8-12 are
+DON'T-CARE for the read/write operation. The low 8-bits are B1 for page registers and B0
+for scratch registers. The following table shows addresses with bits 8-12 as 0.
+
+[cols="6,8,16,1,6,8,16"]
+|===
+|Address|Register (Block)|Scratch/Paging| |Address|Register (Block)|Scratch/Paging
+|00B0|0|Scratch||00B1|0|Paging
+|20B0|1|Scratch||20B1|1|Paging
+|40B0|2|Scratch||40B1|2|Paging
+|60B0|3|Scratch||60B1|3|Paging
+|80B0|4|Scratch||80B1|4|Paging
+|A0B0|5|Scratch||A0B1|5|Paging
+|C0B0|6|Scratch||C0B1|6|Paging
+|E0B0|7|Scratch||E0B1|7|Paging
+|===
+
+Paging values that match the memory mapping at Boot/Reset (for the 50/50 option setting)
+are:
+[%autowidth,.left]
+[cols="8,8,8"]
+|===
+|Register|Value|Device
+|0|0|ROM-0
+|1|1|ROM-1
+|2|2|ROM-2
+|3|3|ROM-3
+|4|68|RAM-4
+|5|69|RAM-5
+|6|70|RAM-6
+|7|71|RAM-7
+|===
+
+[%nonfacing]
+==== ((sec-level-4))
+This is a 4th level section
+
+ifeval::["{backend}" == "pdf"]
+[index]
+= Index
+endif::[]
+
+[colophon]
+= Colophon
+This is the Memory and Port document for ((ZMB)) ((Version PR8.2C))
+Edit date: 3-11-2026
+
+MIT License
+
+Copyright (c) 2025-26 AESilky
+
+This document is authored using *asciidoc*, and the pdf version rendered through
+*asciidoctor-pdf*, to create a manual that is more readable and more pleasing to the eye.

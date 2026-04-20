@@ -1,4 +1,4 @@
-27387348203125857
+27390899276385709
 AES_Library
 AES-Amphenol_F51L_1x20_P1.00mm_Horizontal-FFC
 Molex Molex 1.00mm Pitch Easy-On BackFlip, Right-Angle, Bottom Contact FFC/FPC, 200528-0200, 20 Circuits (https://www.molex.com/pdm_docs/sd/2005280200_sd.pdf), generated with kicad-footprint-generator
@@ -231,6 +231,13 @@ RP2040 RaspberryPi module
 52
 26
 AES_Library
+CviLux_CF25401D0-05-NH_FFC-FPC-AES
+Hirose FH12, FFC/FPC connector, FH12-40S-0.5SH, 40 Pins per row (https://www.hirose.com/product/en/products/FH12/FH12-24S-0.5SH(55)/), generated with kicad-footprint-generator
+connector CviLux 0.5mm
+0
+42
+41
+AES_Library
 DC-DC_Module-AES
 
 
@@ -251,6 +258,13 @@ SOT TO_SOT_SMD SOT-23 SOT-23-3 DMG2305
 0
 3
 3
+AES_Library
+DO-214AB-AES
+
+
+0
+2
+2
 AES_Library
 DSUB9-Pins-AdamTech_DE09-PL-25-AES
 9-pin D-Sub connector, horizontal/angled (90 deg), THT-mount, pins (male). AdamTech DE09-PL-25
